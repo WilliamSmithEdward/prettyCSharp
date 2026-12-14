@@ -99,6 +99,11 @@ def _format(source: str, settings: Settings, lang_version: float) -> FormatResul
         except conditional.ConditionalError:
             raise syntax_error from None
         if result is not None:
+            if not kept:
+                try:
+                    return FormatResult(_format_parsed(result, settings, lang_version))
+                except CSharpSyntaxError:
+                    pass
             return FormatResult(result, _source_rows(source, kept))
     if around:
         whole = _format_around(source, hiding, lang_version)
