@@ -148,9 +148,9 @@ def _expand(path: Path, ignorer: Ignorer) -> Iterator[Path]:
             if not ignorer.skip_file(found):
                 yield found
     elif suffix in (".sln", ".slnx"):
-        for project in solution_projects(path):
-            if project.is_file():
-                yield from _expand(project, ignorer)
+        for project_path in solution_projects(path):
+            if project_path.is_file():
+                yield from _expand(project_path, ignorer)
     elif not ignorer.skip_file(path):
         yield path
 
