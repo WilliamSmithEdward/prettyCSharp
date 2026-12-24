@@ -36,7 +36,7 @@ classifiers = [
 # Raise the cap once a release passes tests/test_grammar_compatibility.py.
 dependencies = [
     "tree-sitter>=0.25",
-    "tree-sitter-c-sharp>=0.23.1,<0.24",
+    "tree-sitter-c-sharp>=0.23.1,<0.26",
     "defusedxml>=0.7.1",
     "tomli>=1.1.0; python_version < '3.11'",
 ]
