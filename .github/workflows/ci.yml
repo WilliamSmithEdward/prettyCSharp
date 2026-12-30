@@ -49,7 +49,7 @@ jobs:
         os: [ubuntu-24.04]
         # Minor versions, not patches: the matrix tests each supported
         # Python as users install it, at its newest patch release.
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
         include:
           # Line endings, byte order marks and paths depend on the platform,
           # so the whole suite runs on Windows and macOS too.
